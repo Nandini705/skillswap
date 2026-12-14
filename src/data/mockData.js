@@ -93,12 +93,34 @@ export const RECOMMENDED_SKILLS = [
     reviewCount: 24,
     duration: '60 mins',
     level: 'Intermediate',
+    availableSlots: ['Mon 5:00 PM', 'Wed 6:30 PM', 'Sat 11:00 AM'],
     summary:
       'Build reusable, stateful React components with custom hooks, clean props design, and predictable state updates.',
     topics: [
       'Component composition & reusable patterns',
       'Mastering useEffect, useMemo, and custom hooks',
       'Structuring scalable frontend folders',
+    ],
+  },
+  {
+    id: 'skill-rest-apis-node',
+    title: 'Building REST APIs with Node.js & Express',
+    mentorName: 'Kabir Mehta',
+    mentorInitials: 'KM',
+    mentorMajor: 'CS Junior • 14 sessions taught',
+    category: 'Development',
+    credits: 2,
+    rating: 4.8,
+    reviewCount: 18,
+    duration: '60 mins',
+    level: 'Intermediate',
+    availableSlots: ['Tue 6:00 PM', 'Thu 7:00 PM', 'Sun 3:00 PM'],
+    summary:
+      'Design clean Express routes, request validation, middleware error handling, and JSON persistence for student projects.',
+    topics: [
+      'RESTful resource routing and status codes',
+      'Input validation and centralized error middleware',
+      'Testing endpoints cleanly with curl and Postman',
     ],
   },
   {
@@ -113,12 +135,34 @@ export const RECOMMENDED_SKILLS = [
     reviewCount: 31,
     duration: '60 mins',
     level: 'Beginner Friendly',
+    availableSlots: ['Tue 4:30 PM', 'Fri 3:00 PM', 'Sat 2:00 PM'],
     summary:
       'Learn how to turn rough wireframes into responsive, developer-ready components using Auto-Layout and design tokens.',
     topics: [
       'Spacing grids, typography scales, and color tokens',
       'Responsive cards with nested Auto-Layout',
       'Component variants and prototyping basics',
+    ],
+  },
+  {
+    id: 'skill-ux-wireframing',
+    title: 'User Flows & Rapid Mobile Wireframing',
+    mentorName: 'Maya Patel',
+    mentorInitials: 'MP',
+    mentorMajor: 'Product Design • 16 sessions taught',
+    category: 'Design',
+    credits: 1,
+    rating: 4.8,
+    reviewCount: 21,
+    duration: '45 mins',
+    level: 'Beginner Friendly',
+    availableSlots: ['Mon 3:30 PM', 'Thu 5:00 PM', 'Sat 4:00 PM'],
+    summary:
+      'Map intuitive user journeys from problem statement to clickable low-fidelity mobile screens in under an hour.',
+    topics: [
+      'Structuring frictionless onboarding and navigation flows',
+      'Sketching low-fidelity wireframes before high-craft UI',
+      'Running quick 10-minute peer usability checks',
     ],
   },
   {
@@ -133,12 +177,34 @@ export const RECOMMENDED_SKILLS = [
     reviewCount: 19,
     duration: '60 mins',
     level: 'Beginner Friendly',
+    availableSlots: ['Wed 4:00 PM', 'Fri 5:30 PM', 'Sun 11:30 AM'],
     summary:
       'Clean messy CSV datasets, run quick exploratory analysis, and turn insights into crisp visual notebooks.',
     topics: [
       'Data cleaning and filtering with Pandas',
       'Grouping, aggregations, and pivot summaries',
       'Choosing the right chart for your findings',
+    ],
+  },
+  {
+    id: 'skill-sql-analytics',
+    title: 'SQL Queries & Cohort Analytics Deep Dive',
+    mentorName: 'Priya Nair',
+    mentorInitials: 'PN',
+    mentorMajor: 'Data Science • 20 sessions taught',
+    category: 'Data & AI',
+    credits: 2,
+    rating: 4.9,
+    reviewCount: 23,
+    duration: '60 mins',
+    level: 'Intermediate',
+    availableSlots: ['Tue 5:00 PM', 'Thu 4:00 PM', 'Sat 10:30 AM'],
+    summary:
+      'Master joins, CTEs, and window functions to answer real product and retention questions cleanly in SQL.',
+    topics: [
+      'Writing readable multi-table joins and CTE pipelines',
+      'Ranking and rolling metrics with window functions',
+      'Common query pitfalls and performance basics',
     ],
   },
   {
@@ -153,12 +219,34 @@ export const RECOMMENDED_SKILLS = [
     reviewCount: 27,
     duration: '45 mins',
     level: 'All Levels',
+    availableSlots: ['Mon 4:00 PM', 'Wed 5:00 PM', 'Fri 2:30 PM'],
     summary:
       'Structure hackathon pitches, class presentations, and project demos that hold attention without relying on dense slides.',
     topics: [
       'Crafting a crisp 60-second hook',
       'Pacing, voice projection, and slide clarity',
       'Handling live Q&A calmly and concisely',
+    ],
+  },
+  {
+    id: 'skill-technical-writing',
+    title: 'Technical Documentation & README Craft',
+    mentorName: 'Daniel Okafor',
+    mentorInitials: 'DO',
+    mentorMajor: 'Computer Eng • 13 sessions taught',
+    category: 'Communication',
+    credits: 1,
+    rating: 4.7,
+    reviewCount: 15,
+    duration: '45 mins',
+    level: 'All Levels',
+    availableSlots: ['Tue 3:00 PM', 'Thu 5:30 PM', 'Sun 5:00 PM'],
+    summary:
+      'Turn complex codebases into clear architecture notes, setup guides, and portfolio-ready GitHub documentation.',
+    topics: [
+      'Structuring scannable READMEs and quickstart guides',
+      'Documenting APIs and architectural decisions concisely',
+      'Editing passive prose into direct instructions',
     ],
   },
   {
@@ -173,12 +261,34 @@ export const RECOMMENDED_SKILLS = [
     reviewCount: 16,
     duration: '45 mins',
     level: 'Beginner Friendly',
+    availableSlots: ['Mon 6:00 PM', 'Thu 3:30 PM', 'Sat 1:00 PM'],
     summary:
       'Stop fearing merge conflicts. Practice clean feature branching, pull request reviews, and rebasing safely.',
     topics: [
       'Clean commits and branch naming conventions',
       'Resolving merge conflicts step by step',
       'Reviewing peer PRs with constructive feedback',
+    ],
+  },
+  {
+    id: 'skill-notion-systems',
+    title: 'Notion Study Systems & Semester Planning',
+    mentorName: 'Zara Rahman',
+    mentorInitials: 'ZR',
+    mentorMajor: 'Information Systems • 17 sessions taught',
+    category: 'Productivity',
+    credits: 1,
+    rating: 4.8,
+    reviewCount: 22,
+    duration: '45 mins',
+    level: 'Beginner Friendly',
+    availableSlots: ['Wed 3:00 PM', 'Fri 4:00 PM', 'Sun 4:00 PM'],
+    summary:
+      'Build a lightweight semester tracker with linked assignment databases, exam revision views, and weekly reviews.',
+    topics: [
+      'Designing clean relational course & task databases',
+      'Spaced-repetition study trackers without bloat',
+      'Weekly Sunday reset templates for busy terms',
     ],
   },
   {
@@ -193,12 +303,34 @@ export const RECOMMENDED_SKILLS = [
     reviewCount: 11,
     duration: '45 mins',
     level: 'Beginner Friendly',
+    availableSlots: ['Tue 7:00 PM', 'Fri 6:00 PM', 'Sat 5:00 PM'],
     summary:
       'Unwind between classes by learning essential open chords, smooth transitions, and versatile strumming grooves.',
     topics: [
       'Posture, fretting comfort, and tuning by ear',
       'Four foundational chords for dozens of songs',
       'Strumming dynamics and tempo control',
+    ],
+  },
+  {
+    id: 'skill-mobile-photography',
+    title: 'Composition & Natural Light Photography',
+    mentorName: 'Lucas Moreau',
+    mentorInitials: 'LM',
+    mentorMajor: 'Visual Media • 15 sessions taught',
+    category: 'Creative Arts',
+    credits: 2,
+    rating: 4.9,
+    reviewCount: 17,
+    duration: '60 mins',
+    level: 'All Levels',
+    availableSlots: ['Wed 4:30 PM', 'Sat 9:30 AM', 'Sun 4:30 PM'],
+    summary:
+      'Capture crisp campus portraits and architectural shots using framing rules, golden-hour light, and subtle edits.',
+    topics: [
+      'Leading lines, negative space, and rule-of-thirds framing',
+      'Finding soft window and outdoor golden-hour light',
+      'Balanced color grading without over-processing',
     ],
   },
 ];

@@ -34,7 +34,7 @@ export function MarketplacePage({
             <h1 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-white">
               Skill Marketplace
             </h1>
-            <Badge tone="purple">UI Foundation</Badge>
+            <Badge tone="purple">{filteredSkills.length} Offers</Badge>
           </div>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Explore student-offered skills available for credit-based peer sessions.

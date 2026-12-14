@@ -33,6 +33,10 @@ export function DashboardPage({
       )
     : skills;
 
+  const displayedSkills = normalizedQuery
+    ? filteredSkills
+    : filteredSkills.slice(0, 6);
+
   return (
     <div className="space-y-8">
       {/* Platform Overview & Verified Student Roll Number Credential */}
@@ -128,9 +132,9 @@ export function DashboardPage({
           </Button>
         </div>
 
-        {filteredSkills.length > 0 ? (
+        {displayedSkills.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {filteredSkills.map((skill) => (
+            {displayedSkills.map((skill) => (
               <SkillCard
                 key={skill.id}
                 skill={skill}

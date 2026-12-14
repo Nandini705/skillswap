@@ -63,6 +63,56 @@ export function setStorageItem(key, value) {
 }
 
 /**
+ * Non-destructively merges default catalog offers into a user's stored skills.
+ * Preserves existing user-created offers, ratings, review counts, and edits,
+ * while backfilling missing metadata (e.g. availableSlots) and appending new offers.
+ */
+export function mergeSeededSkills(existingSkills, seededSkills) {
+  if (!Array.isArray(existingSkills) || existingSkills.length === 0) {
+    return seededSkills.map((skill) => ({ ...skill }));
+  }
+
+  const seededById = new Map(seededSkills.map((skill) => [skill.id, skill]));
+  let hasChanges = false;
+
+  const merged = existingSkills.map((skill) => {
+    const seeded = skill && skill.id ? seededById.get(skill.id) : null;
+    if (!seeded) return skill;
+
+    const needsSlots =
+      !Array.isArray(skill.availableSlots) || skill.availableSlots.length === 0;
+    const needsLevel = !skill.level && seeded.level;
+    const needsDuration = !skill.duration && seeded.duration;
+    const needsTopics =
+      (!Array.isArray(skill.topics) || skill.topics.length === 0) &&
+      Array.isArray(seeded.topics);
+
+    if (!needsSlots && !needsLevel && !needsDuration && !needsTopics) {
+      return skill;
+    }
+
+    hasChanges = true;
+    return {
+      ...skill,
+      ...(needsSlots ? { availableSlots: [...seeded.availableSlots] } : {}),
+      ...(needsLevel ? { level: seeded.level } : {}),
+      ...(needsDuration ? { duration: seeded.duration } : {}),
+      ...(needsTopics ? { topics: [...seeded.topics] } : {}),
+    };
+  });
+
+  const existingIds = new Set(merged.map((skill) => skill?.id).filter(Boolean));
+  for (const seeded of seededSkills) {
+    if (!existingIds.has(seeded.id)) {
+      merged.push({ ...seeded });
+      hasChanges = true;
+    }
+  }
+
+  return hasChanges ? merged : existingSkills;
+}
+
+/**
  * Seeds initial localStorage buckets so future stages (marketplace, booking,
  * credit wallet, mentor desk) can read and extend persisted client data cleanly.
  */
@@ -83,23 +133,24 @@ export function initializeAppStorage() {
       ? existingMembers
       : DEMO_MEMBERS;
 
-  if (!existingMembers) {
+  if (!Array.isArray(existingMembers) || existingMembers.length === 0) {
     setStorageItem(STORAGE_KEYS.MEMBERS, DEMO_MEMBERS);
   }
 
   const existingSkills = getStorageItem(STORAGE_KEYS.SKILLS, null);
-  const skills =
-    Array.isArray(existingSkills) && existingSkills.length > 0
-      ? existingSkills
-      : RECOMMENDED_SKILLS;
+  const skills = mergeSeededSkills(existingSkills, RECOMMENDED_SKILLS);
 
-  if (!existingSkills) {
-    setStorageItem(STORAGE_KEYS.SKILLS, RECOMMENDED_SKILLS);
+  if (
+    !Array.isArray(existingSkills) ||
+    existingSkills.length === 0 ||
+    skills !== existingSkills
+  ) {
+    setStorageItem(STORAGE_KEYS.SKILLS, skills);
   }
 
   const existingSessions = getStorageItem(STORAGE_KEYS.SESSIONS, null);
   const sessions = Array.isArray(existingSessions) ? existingSessions : [];
-  if (!existingSessions) {
+  if (!Array.isArray(existingSessions)) {
     setStorageItem(STORAGE_KEYS.SESSIONS, []);
   }
 
@@ -107,7 +158,7 @@ export function initializeAppStorage() {
   const transactions = Array.isArray(existingTransactions)
     ? existingTransactions
     : [];
-  if (!existingTransactions) {
+  if (!Array.isArray(existingTransactions)) {
     setStorageItem(STORAGE_KEYS.TRANSACTIONS, []);
   }
 
@@ -119,7 +170,11 @@ export function initializeAppStorage() {
     ? storedMemberId
     : members[0].id;
 
-  setStorageItem(STORAGE_KEYS.ACTIVE_MEMBER_ID, validMember);
+  if (storedMemberId !== validMember) {
+    setStorageItem(STORAGE_KEYS.ACTIVE_MEMBER_ID, validMember);
+  } else if (window.localStorage.getItem(STORAGE_KEYS.ACTIVE_MEMBER_ID) === null) {
+    setStorageItem(STORAGE_KEYS.ACTIVE_MEMBER_ID, validMember);
+  }
 
   return {
     activeMemberId: validMember,
